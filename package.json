@@ -63,7 +63,7 @@
     "aws-sdk": "^2.1693.0",
     "case": "^1.6.3",
     "constructs": "^10",
-    "jsii-srcmak": "^0.1.1378",
+    "jsii-srcmak": "^0.1.1379",
     "json2jsii": "^0.5.21",
     "minimist": "^1.2.8",
     "minimist-subcommand": "^3.0.2",
