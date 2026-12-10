@@ -44,7 +44,7 @@
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "aws-cdk-lib": "^2.278.0",
-    "cdklabs-projen-project-types": "^0.6.23",
+    "cdklabs-projen-project-types": "^0.6.25",
     "commit-and-tag-version": "^13",
     "constructs": "^10",
     "eslint": "^9",
@@ -53,7 +53,7 @@
     "jest": "^27",
     "jest-junit": "^17",
     "jsii": "^5.9.64",
-    "projen": "^0.105.15",
+    "projen": "^0.105.27",
     "ts-jest": "^27",
     "ts-node": "^10.9.2",
     "typescript": "^4.9.5"
