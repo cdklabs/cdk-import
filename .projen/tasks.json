@@ -315,7 +315,7 @@
             "--peer",
             "--no-deprecated",
             "--dep=prod",
-            "--filter=aws-cdk-lib,aws-sdk,case,jsii-srcmak,json2jsii,minimist,minimist-subcommand,proxy-agent"
+            "--filter=@aws-sdk/client-cloudformation,@aws-sdk/client-service-catalog,aws-cdk-lib,case,jsii-srcmak,json2jsii,minimist,minimist-subcommand,proxy-agent"
           ]
         },
         {
@@ -325,8 +325,9 @@
           "execArgs": [
             "yarn",
             "upgrade",
+            "@aws-sdk/client-cloudformation",
+            "@aws-sdk/client-service-catalog",
             "aws-cdk-lib",
-            "aws-sdk",
             "case",
             "constructs",
             "jsii-srcmak",
