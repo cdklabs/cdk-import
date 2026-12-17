@@ -1,10 +1,11 @@
-import * as AWS from 'aws-sdk';
+import * as CloudFormation from '@aws-sdk/client-cloudformation';
+import { DescribeTypeCommand, ListTypesCommand } from '@aws-sdk/client-cloudformation';
 import { createAwsClient } from './aws';
 import { TypeInfo } from './type-info';
 
 export interface ICloudFormationClient {
-  listTypes(input: AWS.CloudFormation.ListTypesInput): Promise<AWS.CloudFormation.ListTypesOutput>;
-  describeType(input: AWS.CloudFormation.DescribeTypeInput): Promise<AWS.CloudFormation.DescribeTypeOutput>;
+  listTypes(input: CloudFormation.ListTypesInput): Promise<CloudFormation.ListTypesOutput>;
+  describeType(input: CloudFormation.DescribeTypeInput): Promise<CloudFormation.DescribeTypeOutput>;
 }
 
 export interface DescribeResourceTypeOptions {
@@ -42,7 +43,7 @@ export async function describeResourceType(name: string, options: DescribeResour
     const types = [];
     let token;
     do {
-      const res: AWS.CloudFormation.ListTypesOutput = await cfn.listTypes({
+      const res: CloudFormation.ListTypesOutput = await cfn.listTypes({
         NextToken: token,
         Type: name.endsWith('MODULE') ? 'MODULE' : 'RESOURCE',
         Filters: {
@@ -82,17 +83,17 @@ export async function describeResourceType(name: string, options: DescribeResour
 }
 
 class CloudFormationClient implements ICloudFormationClient {
-  private readonly cfn: AWS.CloudFormation;
+  private readonly cfn: CloudFormation.CloudFormationClient;
 
   constructor() {
-    this.cfn = createAwsClient(AWS.CloudFormation);
+    this.cfn = createAwsClient(CloudFormation.CloudFormationClient);
   }
 
-  public async describeType(input: AWS.CloudFormation.DescribeTypeInput): Promise<AWS.CloudFormation.DescribeTypeOutput> {
-    return this.cfn.describeType(input).promise();
+  public async describeType(input: CloudFormation.DescribeTypeInput): Promise<CloudFormation.DescribeTypeOutput> {
+    return this.cfn.send(new DescribeTypeCommand(input));
   }
 
-  public async listTypes(input: AWS.CloudFormation.ListTypesInput): Promise<AWS.CloudFormation.ListTypesOutput> {
-    return this.cfn.listTypes(input).promise();
+  public async listTypes(input: CloudFormation.ListTypesInput): Promise<CloudFormation.ListTypesOutput> {
+    return this.cfn.send(new ListTypesCommand(input));
   }
 }

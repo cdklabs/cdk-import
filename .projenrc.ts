@@ -9,9 +9,10 @@ const project = new CdklabsTypeScriptProject({
   description: 'Toolkit to import CFN resource types and generate L1 constructs',
   defaultReleaseBranch: 'main',
   deps: [
+    '@aws-sdk/client-cloudformation',
+    '@aws-sdk/client-service-catalog',
     'json2jsii',
     'aws-cdk-lib',
-    'aws-sdk',
     'constructs@^10',
     'minimist',
     'minimist-subcommand',
