@@ -43,7 +43,7 @@
     "@types/node": "^16",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
-    "aws-cdk-lib": "^2.279.0",
+    "aws-cdk-lib": "^2.280.0",
     "cdklabs-projen-project-types": "^0.6.23",
     "commit-and-tag-version": "^13",
     "constructs": "^10",
